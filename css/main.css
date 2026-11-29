@@ -26,7 +26,7 @@ header h1 {
 
 nav a {
   margin-left: 1em;
-  text-decoration: none;
+  text-decoration: underline;
   transition: opacity 0.2s ease-in-out;
 }
 
@@ -42,10 +42,6 @@ header nav ul {
 
 header nav ul li {
   margin-bottom: 0;
-}
-
-.icon {
-  fill: #333;
 }
 
 /* 3. Links & emphasis */
@@ -84,6 +80,5 @@ footer {
 @media (prefers-color-scheme: dark) {
   body        { color: #ddd; background: #111; }
   footer      { color: #888; }
-  .icon       { fill: #ddd; }
 }
 
