@@ -1,1 +1,3 @@
-co-founder at **[Zeroset](https://zeroset.com)**. dropped out of ut austin (cs + business dual honors, '27). thinking about the world.
+Currently building **[Zeroset](https://zeroset.com)**. Before this, I went to UT Austin and grew up in the suburbs of Dallas.
+
+I like to spend my time sculpting my mind onto the world. Lately I've been teaching myself tennis and training for the SF marathon.
