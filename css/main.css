@@ -42,10 +42,6 @@ header nav li {
   margin-bottom: 0;
 }
 
-nav a[aria-current="page"] {
-  font-style: italic;
-}
-
 /* 3. Links & emphasis */
 a          { color: inherit; text-decoration: none; transition: opacity 0.2s ease-in-out; }
 a:hover    { opacity: 0.6; }
