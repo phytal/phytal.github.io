@@ -64,25 +64,14 @@ li { margin-bottom: .75rem; }
 
 /* 5. Footer */
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1.25rem;
   margin-top: 2em;
-  text-align: center;
   font-size: 0.8em;
   color: #666;
-}
-
-footer .socials {
-  display: flex;
-  justify-content: center;
-  gap: 1.25rem;
-  margin: 0 0 .5rem;
-}
-
-footer .socials li {
-  margin-bottom: 0;
-}
-
-footer p {
-  margin: 0;
 }
 
 /* 6. Dark-mode tweak */
