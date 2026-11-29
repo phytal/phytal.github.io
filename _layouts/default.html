@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.title -%}
+    {%- assign title = page.title | append: " - " | append: site.title -%}
+  {%- else -%}
+    {%- assign title = site.title -%}
+  {%- endif -%}
+  {%- if page.description -%}
+    {%- assign description = page.description -%}
+  {%- elsif page.collection == "posts" -%}
+    {%- assign description = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}
+  {%- else -%}
+    {%- assign description = site.description -%}
+  {%- endif %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+  <meta property="og:image" content="{{ '/assets/pfp.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="{{ '/assets/Albanian_Eagle.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/eb-garamond-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/eb-garamond-latin-400-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+    <nav>
+      <ul>
+        <li><a href="{{ '/writing.html' | relative_url }}"{% if page.nav == 'writing' %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="true"{% endif %}>Writing</a></li>
+        <li><a href="{{ '/reading.html' | relative_url }}"{% if page.nav == 'reading' %} aria-current="page"{% endif %}>Reading</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer>
+    <a href="https://www.linkedin.com/in/wzhxng/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://x.com/wzhang" target="_blank" rel="noopener noreferrer">X</a>
+    <span>© {{ site.time | date: "%Y" }}</span>
+  </footer>
+</body>
+</html>

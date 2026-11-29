@@ -52,7 +52,7 @@ a       { color: var(--accent); text-decoration: none; transition: color 0.2s ea
 a:hover { opacity: 0.6; }
 
 nav a, footer a { color: var(--text); }
-nav a:hover, footer a:hover, nav a[aria-current="page"] { color: var(--accent); opacity: 1; }
+nav a:hover, footer a:hover, nav a[aria-current] { color: var(--accent); opacity: 1; }
 
 /* Layout: one centered column */
 header, main, footer { max-width: 740px; margin-inline: auto; padding: 0 1rem; }
@@ -92,6 +92,3 @@ footer {
   margin-bottom: 2rem;
   font-size: 0.8em;
 }
-
-/* post.html hides the page until its piece has rendered. */
-.is-loading body { visibility: hidden; }
