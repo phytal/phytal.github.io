@@ -1,10 +1,28 @@
-/* 0. Typography */
-html { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body {
-  margin: 2em;
-  background-color: #fafafa;
-  color: #333;
+/* Single light theme: off-white ground, warm grey text, near-black for anything accented. */
+:root {
+  --bg: #f8f7f4;
+  --text: #736d65;
+  --accent: #111;
+  color-scheme: light;
 }
+
+/* 0. Typography */
+html {
+  font-family: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
+  font-size: 125%;
+  line-height: 1.5;
+}
+
+body {
+  margin: 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* No bold anywhere: emphasis comes from the accent color instead. */
+h1, h2, h3 { font-weight: 400; color: var(--accent); }
+strong, b  { font-weight: inherit; color: var(--accent); }
+em         { color: var(--accent); }
 
 /* 1. Layout */
 header, footer { max-width: 740px; margin: 3rem auto 2rem; padding: 0 1rem; }
@@ -13,77 +31,54 @@ main          { max-width: 740px; margin: 0 auto 4rem; padding: 0 1rem; }
 /* 2. Header */
 header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
   margin-bottom: 2em;
 }
 
 header h1 {
   margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-}
-
-nav a {
-  margin-left: 1em;
-  text-decoration: none;
-  transition: opacity 0.2s ease-in-out;
-}
-
-nav a:hover {
-  opacity: 0.7;
+  font-size: 1rem;
+  white-space: nowrap;
 }
 
 header nav ul {
   display: flex;
-  align-items: center;
+  gap: 1.25rem;
   margin: 0;
 }
 
-header nav ul li {
+header nav li {
   margin-bottom: 0;
 }
 
-.icon {
-  fill: #333;
-}
+/* 3. Links: accented in content; grey in the nav and footer until hovered or current */
+a          { color: var(--accent); text-decoration: none; transition: color 0.2s ease-in-out, opacity 0.2s ease-in-out; }
+a:hover    { opacity: 0.6; }
 
-/* 3. Links & emphasis */
-a          { color: inherit; text-decoration: underline; transition: opacity 0.2s ease-in-out; }
-a:hover    { opacity: 0.7; }
-strong     { font-weight: 600; }
+nav a, footer a { color: var(--text); }
+nav a:hover, footer a:hover, nav a[aria-current="page"] { color: var(--accent); opacity: 1; }
 
 /* 4. Lists */
 ul { list-style: none; padding-left: 0; }
 li { margin-bottom: .75rem; }
 
-.summary-list li {
-  line-height: 1.5;
-  margin-bottom: 1.25rem;
-}
-
 .profile-pic {
-  max-width: 200px;
+  display: block;
+  max-width: 240px;
   height: auto;
-  margin-bottom: 2em;
+  margin-bottom: 1.5rem;
 }
 
-.essays {
-  margin-top: 4em;
-}
-
-/* 5. Footnote */
+/* 5. Footer */
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1.25rem;
   margin-top: 2em;
-  text-align: center;
   font-size: 0.8em;
-  color: #666;
 }
-
-/* 6. Dark-mode tweak */
-@media (prefers-color-scheme: dark) {
-  body        { color: #ddd; background: #111; }
-  footer      { color: #888; }
-  .icon       { fill: #ddd; }
-}
-
