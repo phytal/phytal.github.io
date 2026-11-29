@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Post</title>
+  <title>Writing - William Zhang</title>
   <link rel="icon" href="assets/Albanian_Eagle.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,7 +13,7 @@
     document.documentElement.classList.add('is-loading');
     setTimeout(() => document.documentElement.classList.remove('is-loading'), 3000);
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js" defer></script>
 </head>
 <body>
   <header>
@@ -27,9 +27,7 @@
   </header>
 
   <main>
-    <article id="post-content">
-      <!-- Markdown content will be rendered here -->
-    </article>
+    <article id="post-content"></article>
   </main>
 
   <footer>
@@ -38,48 +36,38 @@
     <span>© 2026</span>
   </footer>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const postName = urlParams.get('name');
-      if (postName) {
-        fetch(`_writing/${postName}.md`)
-          .then(response => {
-            if (!response.ok) {
-              throw new Error('Network response was not ok');
-            }
-            return response.text();
-          })
-          .then(text => {
-            // Extract title from front-matter
-            const frontMatterMatch = text.match(/---([\s\S]*?)---/);
-            let content = text;
-            if (frontMatterMatch) {
-              const frontMatter = frontMatterMatch[1];
-              const titleMatch = frontMatter.match(/title:\s*(.*)/);
-              if (titleMatch && titleMatch[1]) {
-                document.title = titleMatch[1].trim() + " - William Zhang";
-              }
-              content = text.substring(frontMatterMatch[0].length).trim();
-            }
+    // Shows _writing/<name>.md for post.html?name=<name>. A "title:" line in its front matter becomes the heading.
+    const article = document.getElementById('post-content');
+    const name = new URLSearchParams(location.search).get('name');
 
-            const converter = new showdown.Converter();
-            const html = converter.makeHtml(content);
-            const postContentElement = document.getElementById('post-content');
-            
-            const h2 = document.createElement('h2');
-            h2.textContent = document.title.split(' - ')[0];
-            postContentElement.appendChild(h2);
-            postContentElement.innerHTML += html;
-          })
-          .catch(error => {
-            console.error('There has been a problem with your fetch operation:', error);
-            document.getElementById('post-content').innerHTML = '<p>Could not load this piece.</p>';
-          })
-          .finally(() => document.documentElement.classList.remove('is-loading'));
-      } else {
-        document.getElementById('post-content').innerHTML = '<p>Nothing specified.</p>';
-        document.documentElement.classList.remove('is-loading');
-      }
+    // Fetch the piece now, alongside the Markdown library (deferred), rather than one after the other.
+    const piece = name
+      ? fetch(`_writing/${encodeURIComponent(name)}.md`).then(r => {
+          if (!r.ok) throw new Error(`No piece named "${name}"`);
+          return r.text();
+        })
+      : Promise.reject(new Error('No piece named in the address'));
+    piece.catch(() => {}); // handled below, once the library has loaded
+
+    document.addEventListener('DOMContentLoaded', () => {
+      piece
+        .then(text => {
+          const frontMatter = text.match(/^---([\s\S]*?)---/);
+          const title = frontMatter && (frontMatter[1].match(/title:\s*(.*)/) || [])[1];
+          if (title) {
+            document.title = `${title.trim()} - William Zhang`;
+            const heading = document.createElement('h2');
+            heading.textContent = title.trim();
+            article.append(heading);
+          }
+          const body = frontMatter ? text.slice(frontMatter[0].length) : text;
+          article.insertAdjacentHTML('beforeend', new showdown.Converter().makeHtml(body.trim()));
+        })
+        .catch(error => {
+          console.error(error);
+          article.innerHTML = '<p>Could not load this piece.</p>';
+        })
+        .finally(() => document.documentElement.classList.remove('is-loading'));
     });
   </script>
 </body>

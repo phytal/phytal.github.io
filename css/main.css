@@ -26,7 +26,7 @@
   color-scheme: light;
 }
 
-/* 0. Typography */
+/* Base */
 html {
   font-family: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
   font-size: 125%;
@@ -44,49 +44,35 @@ h1, h2, h3 { font-weight: 400; color: var(--accent); }
 strong, b  { font-weight: inherit; color: var(--accent); }
 em         { color: var(--accent); }
 
-/* post.html hides the page until its piece has rendered. */
-.is-loading body { visibility: hidden; }
+ul { list-style: none; padding-left: 0; }
+li { margin-bottom: .75rem; }
 
-/* 1. Layout */
-header, footer { max-width: 740px; margin: 3rem auto 2rem; padding: 0 1rem; }
-main          { max-width: 740px; margin: 0 auto 4rem; padding: 0 1rem; }
+/* Links: accented in content; grey in the nav and footer until hovered or current */
+a       { color: var(--accent); text-decoration: none; transition: color 0.2s ease-in-out, opacity 0.2s ease-in-out; }
+a:hover { opacity: 0.6; }
 
-/* 2. Header */
+nav a, footer a { color: var(--text); }
+nav a:hover, footer a:hover, nav a[aria-current="page"] { color: var(--accent); opacity: 1; }
+
+/* Layout: one centered column */
+header, main, footer { max-width: 740px; margin-inline: auto; padding: 0 1rem; }
+
+/* Header: name on the left, tabs on the right; the tabs wrap below the name on narrow screens */
 header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 0.25rem 1.5rem;
+  margin-top: 3rem;
   margin-bottom: 2em;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 1rem;
-  white-space: nowrap;
-}
+header h1     { margin: 0; font-size: 1rem; white-space: nowrap; }
+header nav ul { display: flex; gap: 1.25rem; margin: 0; }
+header nav li { margin-bottom: 0; }
 
-header nav ul {
-  display: flex;
-  gap: 1.25rem;
-  margin: 0;
-}
-
-header nav li {
-  margin-bottom: 0;
-}
-
-/* 3. Links: accented in content; grey in the nav and footer until hovered or current */
-a          { color: var(--accent); text-decoration: none; transition: color 0.2s ease-in-out, opacity 0.2s ease-in-out; }
-a:hover    { opacity: 0.6; }
-
-nav a, footer a { color: var(--text); }
-nav a:hover, footer a:hover, nav a[aria-current="page"] { color: var(--accent); opacity: 1; }
-
-/* 4. Lists */
-ul { list-style: none; padding-left: 0; }
-li { margin-bottom: .75rem; }
+main { margin-bottom: 4rem; }
 
 .profile-pic {
   display: block;
@@ -95,7 +81,7 @@ li { margin-bottom: .75rem; }
   margin-bottom: 1.5rem;
 }
 
-/* 5. Footer */
+/* Footer: links and copyright on one centered line */
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -103,5 +89,9 @@ footer {
   align-items: baseline;
   gap: 1.25rem;
   margin-top: 2em;
+  margin-bottom: 2rem;
   font-size: 0.8em;
 }
+
+/* post.html hides the page until its piece has rendered. */
+.is-loading body { visibility: hidden; }
