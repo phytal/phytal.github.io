@@ -1,0 +1,10 @@
+# Jekyll build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local Ruby setup for `bundle exec jekyll serve`
+.bundle/
+vendor/
+Gemfile.lock

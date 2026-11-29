@@ -1,0 +1,21 @@
+# Jekyll settings. GitHub Pages builds the site with Jekyll on every push to main.
+title: William Zhang
+description: Currently building Zeroset. Before this, I went to UT Austin and grew up in the suburbs of Dallas.
+url: https://willzha.ng
+baseurl: "" # served from the domain root
+
+markdown: kramdown
+theme: null # the site has its own layout and styles; don't apply GitHub Pages' default theme
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  # Essays: _posts/YYYY-MM-DD-slug.md, published at /writing/slug/
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /writing/:title/
