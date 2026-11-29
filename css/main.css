@@ -18,8 +18,10 @@ main          { max-width: 740px; margin: 0 auto 4rem; padding: 0 1rem; }
 /* 2. Header */
 header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
+  gap: 0.25rem 1.5rem;
   margin-bottom: 2em;
 }
 
@@ -27,6 +29,7 @@ header h1 {
   margin: 0;
   font-size: 1.6rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 header nav ul {

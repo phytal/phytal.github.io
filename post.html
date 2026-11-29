@@ -16,6 +16,7 @@
     <h1><a href="/">William Zhang</a></h1>
     <nav>
       <ul>
+        <li><a href="writing.html">writing</a></li>
         <li><a href="reading.html">reading</a></li>
       </ul>
     </nav>
@@ -40,7 +41,7 @@
       const urlParams = new URLSearchParams(window.location.search);
       const postName = urlParams.get('name');
       if (postName) {
-        fetch(`_essays/${postName}.md`)
+        fetch(`_writing/${postName}.md`)
           .then(response => {
             if (!response.ok) {
               throw new Error('Network response was not ok');
@@ -71,10 +72,10 @@
           })
           .catch(error => {
             console.error('There has been a problem with your fetch operation:', error);
-            document.getElementById('post-content').innerHTML = '<p>Could not load the essay.</p>';
+            document.getElementById('post-content').innerHTML = '<p>Could not load this piece.</p>';
           });
       } else {
-        document.getElementById('post-content').innerHTML = '<p>No essay specified.</p>';
+        document.getElementById('post-content').innerHTML = '<p>Nothing specified.</p>';
       }
     });
   </script>

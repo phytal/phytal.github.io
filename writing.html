@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Writing - William Zhang</title>
+  <link rel="icon" href="assets/Albanian_Eagle.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1><a href="/">William Zhang</a></h1>
+    <nav>
+      <ul>
+        <li><a href="writing.html" aria-current="page">writing</a></li>
+        <li><a href="reading.html">reading</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Writing list lives in _content/writing.md -->
+    <div id="writing-content" class="writing"></div>
+  </main>
+
+  <footer>
+    <ul class="socials">
+      <li><a href="https://www.linkedin.com/in/willzhxng/" target="_blank" rel="noopener noreferrer">linkedin</a></li>
+      <li><a href="https://x.com/wzhang" target="_blank" rel="noopener noreferrer">x</a></li>
+    </ul>
+    <p>© 2025 William Zhang</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    renderMarkdown('_content/writing.md', document.getElementById('writing-content'));
+  </script>
+</body>
+</html>
