@@ -1,3 +1,11 @@
+/* Single light theme: off-white ground, warm grey text, near-black for anything accented. */
+:root {
+  --bg: #f8f7f4;
+  --text: #736d65;
+  --accent: #111;
+  color-scheme: light;
+}
+
 /* 0. Typography */
 html {
   font-family: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
@@ -7,9 +15,14 @@ html {
 
 body {
   margin: 1rem;
-  background-color: #fafafa;
-  color: #333;
+  background-color: var(--bg);
+  color: var(--text);
 }
+
+/* No bold anywhere: emphasis comes from the accent color instead. */
+h1, h2, h3 { font-weight: 400; color: var(--accent); }
+strong, b  { font-weight: inherit; color: var(--accent); }
+em         { color: var(--accent); }
 
 /* 1. Layout */
 header, footer { max-width: 740px; margin: 3rem auto 2rem; padding: 0 1rem; }
@@ -28,7 +41,6 @@ header {
 header h1 {
   margin: 0;
   font-size: 1.6rem;
-  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -42,10 +54,12 @@ header nav li {
   margin-bottom: 0;
 }
 
-/* 3. Links & emphasis */
-a          { color: inherit; text-decoration: none; transition: opacity 0.2s ease-in-out; }
+/* 3. Links: accented in content; grey in the nav and footer until hovered or current */
+a          { color: var(--accent); text-decoration: none; transition: color 0.2s ease-in-out, opacity 0.2s ease-in-out; }
 a:hover    { opacity: 0.6; }
-strong     { font-weight: 600; }
+
+nav a, footer a { color: var(--text); }
+nav a:hover, footer a:hover, nav a[aria-current="page"] { color: var(--accent); opacity: 1; }
 
 /* 4. Lists */
 ul { list-style: none; padding-left: 0; }
@@ -67,11 +81,4 @@ footer {
   gap: 1.25rem;
   margin-top: 2em;
   font-size: 0.8em;
-  color: #666;
-}
-
-/* 6. Dark-mode tweak */
-@media (prefers-color-scheme: dark) {
-  body        { color: #ddd; background: #111; }
-  footer      { color: #888; }
 }
