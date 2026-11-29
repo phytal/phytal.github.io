@@ -8,7 +8,6 @@
   <link rel="preload" href="assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
 </head>
 <body>
   <header>
@@ -22,8 +21,12 @@
   </header>
 
   <main>
-    <!-- Reading list lives in _content/reading.md -->
-    <div id="reading-content" class="reading"></div>
+    <!-- One book per line: <li><em>Title</em> by Author</li> -->
+    <ul class="reading">
+      <li><em>Elon Musk</em> by Walter Isaacson</li>
+      <li><em>The Republic</em> by Plato</li>
+      <li><em>The Age of Reason</em> by Jean-Paul Sartre</li>
+    </ul>
   </main>
 
   <footer>
@@ -32,9 +35,5 @@
     <span>© 2026</span>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script>
-    renderMarkdown('_content/reading.md', document.getElementById('reading-content'));
-  </script>
 </body>
 </html>

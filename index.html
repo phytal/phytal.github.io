@@ -8,7 +8,6 @@
   <link rel="preload" href="assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
 </head>
 <body>
   <header>
@@ -22,9 +21,11 @@
   </header>
 
   <main>
-    <img src="assets/pfp.jpg" alt="William Zhang" class="profile-pic" />
-    <!-- Bio lives in _content/index.md -->
-    <div id="summary-content" class="summary"></div>
+    <img src="assets/pfp.jpg" alt="William Zhang" class="profile-pic" width="800" height="600" fetchpriority="high" />
+    <div class="summary">
+      <p>Currently building <a href="https://zeroset.com">Zeroset</a>. Before this, I went to UT Austin and grew up in the suburbs of Dallas.</p>
+      <p>Lately I've been teaching myself tennis, training for the SF marathon, and drinking a lot of hojicha at <a href="https://www.google.com/maps/place/Diary+of+Matcha/@37.7899159,-122.4041439,17z/data=!4m15!1m8!3m7!1s0x808581002d2823d1:0x120b5d6345df3c21!2sDiary+of+Matcha!8m2!3d37.7899159!4d-122.4041691!10e9!16s%2Fg%2F11zxmxbjw1!3m5!1s0x808581002d2823d1:0x120b5d6345df3c21!8m2!3d37.7899159!4d-122.4041691!16s%2Fg%2F11zxmxbjw1">Diary of Matcha</a>.</p>
+    </div>
   </main>
 
   <footer>
@@ -33,9 +34,5 @@
     <span>© 2026</span>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script>
-    renderMarkdown('_content/index.md', document.getElementById('summary-content'));
-  </script>
 </body>
 </html>
