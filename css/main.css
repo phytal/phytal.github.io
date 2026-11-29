@@ -1,7 +1,12 @@
 /* 0. Typography */
-html { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+html {
+  font-family: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
+  font-size: 125%;
+  line-height: 1.5;
+}
+
 body {
-  margin: 2em;
+  margin: 1rem;
   background-color: #fafafa;
   color: #333;
 }
@@ -14,61 +19,47 @@ main          { max-width: 740px; margin: 0 auto 4rem; padding: 0 1rem; }
 header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   margin-bottom: 2em;
 }
 
 header h1 {
   margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-}
-
-nav a {
-  margin-left: 1em;
-  text-decoration: underline;
-  transition: opacity 0.2s ease-in-out;
-}
-
-nav a:hover {
-  opacity: 0.7;
+  font-size: 1.6rem;
+  font-weight: 500;
 }
 
 header nav ul {
   display: flex;
-  align-items: center;
+  gap: 1.25rem;
   margin: 0;
 }
 
-header nav ul li {
+header nav li {
   margin-bottom: 0;
 }
 
+nav a[aria-current="page"] {
+  font-style: italic;
+}
+
 /* 3. Links & emphasis */
-a          { color: inherit; text-decoration: underline; transition: opacity 0.2s ease-in-out; }
-a:hover    { opacity: 0.7; }
+a          { color: inherit; text-decoration: none; transition: opacity 0.2s ease-in-out; }
+a:hover    { opacity: 0.6; }
 strong     { font-weight: 600; }
 
 /* 4. Lists */
 ul { list-style: none; padding-left: 0; }
 li { margin-bottom: .75rem; }
 
-.summary-list li {
-  line-height: 1.5;
-  margin-bottom: 1.25rem;
-}
-
 .profile-pic {
-  max-width: 200px;
+  display: block;
+  max-width: 240px;
   height: auto;
-  margin-bottom: 2em;
+  margin-bottom: 1.5rem;
 }
 
-.essays {
-  margin-top: 4em;
-}
-
-/* 5. Footnote */
+/* 5. Footer */
 footer {
   margin-top: 2em;
   text-align: center;
@@ -76,9 +67,23 @@ footer {
   color: #666;
 }
 
+footer .socials {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0 0 .5rem;
+}
+
+footer .socials li {
+  margin-bottom: 0;
+}
+
+footer p {
+  margin: 0;
+}
+
 /* 6. Dark-mode tweak */
 @media (prefers-color-scheme: dark) {
   body        { color: #ddd; background: #111; }
   footer      { color: #888; }
 }
-

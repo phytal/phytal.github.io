@@ -1,6 +1,1 @@
-- currently building **[Nebula](https://trynebula.ai)**, a memory layer for self-improving ai agents
-- previously built **[Fynopsis](https://fynopsis.ai)**, an ai-native diligence platform for m&a
-- cs honors & business honors at **ut austin** (27', dropped out)
-- built enterprise RAG agents at **amazon**
-- **[Neo](https://neo.com/)** scholar finalist
-- weightlifter, runner, guitarist, and ceremonial matcha enthusiast
+co-founder at **[Zeroset](https://zeroset.com)**. dropped out of ut austin (cs honors + business honors, '27). thinking about the world.
